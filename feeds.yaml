@@ -23,7 +23,7 @@ sources:
   - {name: Nippon.com, section: news, cap: 3, url: "https://www.nippon.com/en/rss-all/"}
   - {name: NHK Easier, section: news, lang: ja, url: "https://nhkeasier.com/feed/"}
   - {name: The Conversation Indonesia, section: news, lang: id, url: "https://theconversation.com/id/articles.atom"}
-  - {name: Project Multatuli, section: news, lang: id, cap: 1, days: 7, url: "https://projectmultatuli.org/feed/"}
+  # Refuses requests from GitHub's servers (403): {name: Project Multatuli, section: news, lang: id, cap: 1, days: 7, url: "https://projectmultatuli.org/feed/"}
   - {name: Tempo, section: news, lang: id, url: "https://rss.tempo.co/nasional"}
   - {name: ANTARA, section: news, lang: id, url: "https://www.antaranews.com/rss/top-news.xml"}
   - {name: BBC World, section: news, cap: 4, url: "https://feeds.bbci.co.uk/news/world/rss.xml"}
@@ -56,8 +56,8 @@ sources:
       AND (ti:"finite element" OR abs:"lattice Boltzmann" OR abs:"immersed boundary" OR abs:"OpenFOAM" OR abs:"FEniCS")
       AND (abs:"fluid" OR abs:"Navier-Stokes" OR abs:"porous media")
   - {name: FEniCS announcements, section: research, days: 30, url: "https://fenicsproject.discourse.group/c/announcements.rss"}
-  # not tested yet: - {name: DOLFINx releases, section: research, days: 30, url: "https://github.com/FEniCS/dolfinx/releases.atom"}
-  # not tested yet: - {name: preCICE releases, section: research, days: 30, url: "https://github.com/precice/precice/releases.atom"}
+  - {name: DOLFINx releases, section: research, days: 30, url: "https://github.com/FEniCS/dolfinx/releases.atom"}
+  - {name: preCICE releases, section: research, days: 30, url: "https://github.com/precice/precice/releases.atom"}
 
   # Your channels: hobbies
   - {name: James Hoffmann, section: hobbies, youtube: UCMb0O2CdPBNi-QqPk5T3gsQ}

@@ -6,6 +6,7 @@ import html
 import json
 import os
 import re
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -16,6 +17,7 @@ import feedparser
 UA = "Mozilla/5.0 (compatible; personal-feed-reader/1.0)"
 RETRIES = 3
 YT_API = "https://www.googleapis.com/youtube/v3/playlistItems"
+ARXIV_LOCK = threading.Lock()  # arXiv allows one request at a time, three seconds apart
 
 
 def feed_urls(src):
@@ -97,7 +99,13 @@ def collect(sources):
         err = None
         for url in feed_urls(src):
             try:
-                items = parse(fetch(url), src, url.startswith(YT_API))
+                if "arxiv" in src:
+                    with ARXIV_LOCK:
+                        raw = fetch(url, retries=4, pause=5)
+                        time.sleep(3)
+                else:
+                    raw = fetch(url)
+                items = parse(raw, src, url.startswith(YT_API))
                 if items:
                     return items, None
                 err = "feed had no entries"
