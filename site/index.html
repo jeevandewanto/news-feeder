@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Morning feed</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1d2423;--mute:#616b69;--line:#dfe0da;--accent:#1f5f5b;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#141817;--card:#1d2321;--ink:#e8ebe8;--mute:#9ca7a3;--line:#303835;--accent:#7cc4bc}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+main,header{max-width:680px;margin:auto;padding:0 16px}header{padding-top:24px}
+h1{font-size:1.5rem;margin:0}.mute{color:var(--mute);font-size:.85rem}
+nav{position:sticky;top:0;background:var(--bg);z-index:1;border-bottom:1px solid var(--line);margin-top:12px}
+nav div{max-width:680px;margin:auto;padding:0 8px;display:flex;overflow-x:auto;scrollbar-width:none}
+nav a{padding:12px 8px;min-height:44px;white-space:nowrap;color:var(--accent);text-decoration:none;font-size:.9rem;font-weight:600}
+h2{font-size:1.2rem;margin:32px 0 4px}h3{font-size:.85rem;color:var(--mute);margin:20px 0 8px;font-weight:600}
+#digest ul{padding-left:20px;margin:8px 0}#digest li{margin:8px 0}#digest a{color:var(--accent)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;overflow-wrap:anywhere}
+article.read{opacity:.55}article:target{border-color:var(--accent)}
+article h4{margin:2px 0 4px;font-size:1rem;line-height:1.35}article h4 a{color:inherit;text-decoration:none}
+article p{margin:0;font-size:.93rem}
+.video{display:block;position:relative;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;overflow:hidden;padding:0;margin:0 0 8px;background:#000;cursor:pointer}
+.video img{width:100%;height:100%;object-fit:cover}
+.video span{position:absolute;left:10px;bottom:10px;background:#000c;color:#fff;border-radius:6px;padding:4px 10px;font-size:.85rem}
+iframe.video{cursor:auto}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#end{text-align:center;padding:40px 0 64px}
+</style>
+</head>
+<body>
+<header><h1>Morning feed</h1><div class="mute" id="when">Loading…</div></header>
+<nav aria-label="Sections"><div id="nav"></div></nav>
+<main><section id="digest"></section><div id="feed"></div><div id="end" class="mute"></div></main>
+<script>
+const $=id=>document.getElementById(id);
+function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+let read;try{read=new Set(JSON.parse(localStorage.getItem('read')||'[]'))}catch{read=new Set()}
+function markRead(id,card){read.add(id);card.classList.add('read');try{localStorage.setItem('read',JSON.stringify([...read].slice(-500)))}catch{}}
+function card(i){
+  const a=el('article',{id:'i'+i.id});if(read.has(i.id))a.classList.add('read');
+  if(i.video){
+    const b=el('button',{className:'video',type:'button'},el('img',{src:`https://i.ytimg.com/vi/${i.video}/mqdefault.jpg`,alt:'',loading:'lazy'}),el('span',{textContent:'Play here'}));
+    b.setAttribute('aria-label','Play '+i.title);
+    // Plays inside the page, so there is no YouTube home screen or sidebar to wander into.
+    b.onclick=()=>{b.replaceWith(el('iframe',{className:'video',title:i.title,src:`https://www.youtube-nocookie.com/embed/${i.video}?autoplay=1&rel=0&playsinline=1`,allow:'autoplay; encrypted-media; fullscreen; picture-in-picture',allowFullscreen:true,referrerPolicy:'strict-origin-when-cross-origin'}));markRead(i.id,a)};
+    a.append(b)}
+  const d=new Date(i.time*1000).toLocaleDateString(undefined,{day:'numeric',month:'short'});
+  a.append(el('div',{className:'mute',textContent:`${i.source} · ${d}`}));
+  const link=el('a',{href:/^https?:/.test(i.url)?i.url:'#',target:'_blank',rel:'noopener',textContent:i.title,lang:i.lang});
+  link.onclick=()=>markRead(i.id,a);a.append(el('h4',{},link));
+  if(i.summary)a.append(el('p',{textContent:i.summary}));return a}
+fetch('data/latest.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{
+  const t=new Date(d.generated*1000);
+  $('when').textContent=t.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})+` · ${d.items.length} items`;
+  if(d.digest.length){
+    $('nav').append(el('a',{href:'#digest',textContent:'Digest'}));
+    $('digest').append(el('h2',{textContent:'In short'}),el('ul',{},...d.digest.map(x=>el('li',{},x.text+' ',el('a',{href:'#i'+x.items[0],textContent:'See item'})))))}
+  for(const s of d.sections){
+    const items=d.items.filter(i=>i.section===s.id);if(!items.length)continue;
+    $('nav').append(el('a',{href:'#'+s.id,textContent:s.title}));
+    const sec=el('section',{id:s.id},el('h2',{textContent:s.title}));
+    for(const topic of new Set(items.map(i=>i.topic)))sec.append(el('h3',{textContent:topic}),...items.filter(i=>i.topic===topic).map(card));
+    $('feed').append(sec)}
+  $('end').append(el('p',{textContent:'That’s everything for today.'}));
+  if(!d.ai)$('end').append(el('p',{textContent:'AI summaries were off for this edition, so you see each feed’s own text.'}));
+  if(d.failed.length)$('end').append(el('p',{textContent:'Could not load: '+d.failed.join(', ')}));
+}).catch(()=>{$('when').textContent='Could not load today’s feed. Check your connection and reload.'});
+</script>
+</body>
+</html>

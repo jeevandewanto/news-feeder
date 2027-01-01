@@ -1,0 +1,65 @@
+# You choose the sources here. AI only summarizes and groups what these rules let through.
+#   cap   most items a source may add per day (default below)
+#   days  how old an item may be and still appear (default: the section's)
+#   youtube  channel id; Shorts and live streams are left out (streams: true brings both back)
+
+model: claude-haiku-5-5   # cheapest; claude-sonnet-5-6 writes better and costs about 20 times more
+max_items: 60
+default_cap: 2
+
+sections:
+  - {id: news, title: News, max: 20, days: 2}
+  - {id: science, title: "Science, culture and tech", max: 14, days: 3}
+  - {id: research, title: Research, max: 12, days: 7}
+  - {id: hobbies, title: Hobbies and Japanese, max: 10, days: 7}
+
+sources:
+  # Your channels: news and commentary
+  - {name: Chris Norlund, section: news, youtube: UCahJ9IsvXnaQiuNyWQSkrkw}
+  - {name: Fariz Gamal, section: news, lang: id, youtube: UCH6hfgLsafYG_twqJnkhWDg}
+  - {name: Sekretariat Presiden, section: news, lang: id, youtube: UC_m_NBgf7ieJBHzb6vvJC5A}
+  - {name: Bennix, section: news, lang: id, youtube: UCAnl5P05DilP0nadpV7kqHg}
+  # Suggested news sites
+  - {name: Nippon.com, section: news, cap: 3, url: "https://www.nippon.com/en/rss-all/"}
+  - {name: NHK Easier, section: news, lang: ja, url: "https://nhkeasier.com/feed/"}
+  - {name: The Conversation Indonesia, section: news, lang: id, url: "https://theconversation.com/id/articles.atom"}
+  - {name: Project Multatuli, section: news, lang: id, cap: 1, days: 7, url: "https://projectmultatuli.org/feed/"}
+  - {name: Tempo, section: news, lang: id, url: "https://rss.tempo.co/nasional"}
+  - {name: ANTARA, section: news, lang: id, url: "https://www.antaranews.com/rss/top-news.xml"}
+  - {name: BBC World, section: news, cap: 4, url: "https://feeds.bbci.co.uk/news/world/rss.xml"}
+
+  # Your channels: science, culture and tech
+  - {name: Steve Mould, section: science, cap: 1, days: 7, youtube: UCEIwxahdLz7bap-VDs9h35A}
+  - {name: T. Folse Nuclear, section: science, youtube: UCg0VO_LJZjTzubUQ34CwnLQ}
+  - {name: Guru Gembul, section: science, lang: id, youtube: UCL_D8_Oqnb_Icr3zRn9pVNw}
+  - {name: Alex O'Connor, section: science, youtube: UC7kIy8fZavEni8Gzl8NLjOQ}
+  - {name: More Alex O'Connor, section: science, cap: 1, youtube: UC-WIym34xBTuFVRyd-5zVQg}
+  - {name: Linus Tech Tips, section: science, youtube: UCXuqSBlHAE6Xw-yeJA0Tunw}
+  - {name: ShortCircuit, section: science, cap: 1, youtube: UCdBK94H6oZT2Q7l0-b0xmMg}
+  - {name: TechLinked, section: science, cap: 1, youtube: UCeeFfhMcJa1kjtfZAGskOCA}
+  # Suggested science sites
+  - {name: Quanta Magazine, section: science, cap: 1, days: 7, url: "https://www.quantamagazine.org/feed/"}
+  - {name: Aeon, section: science, cap: 1, days: 7, url: "https://aeon.co/feed.rss"}
+
+  # Research
+  - name: arXiv particles and granular flow
+    section: research
+    cap: 6
+    arxiv: >-
+      abs:"particle-laden" OR abs:"discrete element method" OR abs:"CFD-DEM"
+      OR abs:"granular flow" OR abs:"fluidized bed" OR abs:"resolved particle"
+  - name: arXiv FEM and CFD methods
+    section: research
+    cap: 4
+    arxiv: >-
+      (cat:physics.flu-dyn OR cat:physics.comp-ph OR cat:math.NA)
+      AND (ti:"finite element" OR abs:"lattice Boltzmann" OR abs:"immersed boundary" OR abs:"OpenFOAM" OR abs:"FEniCS")
+      AND (abs:"fluid" OR abs:"Navier-Stokes" OR abs:"porous media")
+  - {name: FEniCS announcements, section: research, days: 30, url: "https://fenicsproject.discourse.group/c/announcements.rss"}
+  # not tested yet: - {name: DOLFINx releases, section: research, days: 30, url: "https://github.com/FEniCS/dolfinx/releases.atom"}
+  # not tested yet: - {name: preCICE releases, section: research, days: 30, url: "https://github.com/precice/precice/releases.atom"}
+
+  # Your channels: hobbies
+  - {name: James Hoffmann, section: hobbies, youtube: UCMb0O2CdPBNi-QqPk5T3gsQ}
+  - {name: Dogen, section: hobbies, youtube: UCSX0NhNdBA-ZnEFkYFzdw4A}
+  - {name: seerasan, section: hobbies, youtube: UCRhzmriNRfJNLIGYzAJgagA}
