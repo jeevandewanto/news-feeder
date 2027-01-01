@@ -17,6 +17,7 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5   # stops here if Pages is off, before items count as shown
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
@@ -32,7 +33,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state site/data
           git diff --cached --quiet || { git commit -qm "Morning feed"; git push; }
-      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
