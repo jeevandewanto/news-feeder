@@ -1,4 +1,4 @@
-# Morning feed
+# Granular News
 
 Collects the sources in `feeds.yaml` every morning at about 05:17 Japan time, has Claude summarize
 and group them, and publishes a phone page with GitHub Pages. Items appear once, newest first, up to
