@@ -35,6 +35,9 @@ class Notes(BaseModel):
 
 def fallback(items):
     for i in items:
+        if i.get("video"):  # descriptions are mostly sponsors and links
+            i["summary"], i["topic"] = "", i["source"]
+            continue
         i["summary"] = i["text"][:220] + ("…" if len(i["text"]) > 220 else "")
         i["topic"] = i["source"]
 

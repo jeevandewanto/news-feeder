@@ -30,7 +30,9 @@ def main():
         return 1
 
     seen = json.loads(SEEN.read_text()) if SEEN.exists() else {}
-    items = select(config, found, seen, now)
+    # A second run on the same day rebuilds the page instead of emptying it.
+    earlier = {k for k, t in seen.items() if now - t > 12 * 3600}
+    items = select(config, found, earlier, now)
     digest, used_ai = summarize(items, config["model"])
     for i in items:
         del i["text"]
@@ -41,7 +43,8 @@ def main():
         "items": items, "failed": [s["name"] for s in status if s["error"]],
     }, ensure_ascii=False, indent=1), "utf-8")
 
-    seen.update({i["id"]: now for i in items})
+    for i in items:
+        seen.setdefault(i["id"], now)
     SEEN.parent.mkdir(exist_ok=True)
     SEEN.write_text(json.dumps({k: t for k, t in seen.items() if now - t < 60 * 86400}, indent=0))
     print(f"{len(items)} items written")

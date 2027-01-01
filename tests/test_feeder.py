@@ -30,6 +30,11 @@ class Tests(unittest.TestCase):
         got = parse(raw, {"name": "A", "section": "news"}, api=True)
         self.assertEqual([(i["video"], i["time"]) for i in got], [("abcdefghijk", 1798761600)])
 
+    def test_video_description_is_hidden_without_ai(self):
+        v = {**item(0, "A"), "video": "abcdefghijk"}
+        fallback([v])
+        self.assertEqual((v["summary"], v["topic"]), ("", "A"))
+
     def test_unsafe_links_are_dropped(self):
         rss = b'<rss version="2.0"><channel><item><title>a</title><link>javascript:x</link></item></channel></rss>'
         self.assertEqual(parse(rss, {"name": "A", "section": "news"}), [])
