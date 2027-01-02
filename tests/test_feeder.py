@@ -1,5 +1,6 @@
 import unittest
 from feeder.collect import feed_urls, parse, select
+from feeder.due import due
 from feeder.summarize import DigestLine, ItemNote, Notes, apply_notes, fallback
 
 NOW = 1_800_000_000
@@ -34,6 +35,13 @@ class Tests(unittest.TestCase):
         v = {**item(0, "A"), "video": "abcdefghijk"}
         fallback([v])
         self.assertEqual((v["summary"], v["topic"]), ("", "A"))
+
+    def test_late_runs_build_only_when_today_is_missing(self):
+        midnight = 1798815600  # 2 January 2027, 00:00 in Japan
+        h = 3600
+        self.assertTrue(due(midnight - 10 * h, midnight + 10 * h))     # late, nothing yet today
+        self.assertFalse(due(midnight + 2 * h, midnight + 10 * h))     # late, already built
+        self.assertTrue(due(midnight + 2 * h, midnight + 5 * h))       # early, refresh
 
     def test_unsafe_links_are_dropped(self):
         rss = b'<rss version="2.0"><channel><item><title>a</title><link>javascript:x</link></item></channel></rss>'

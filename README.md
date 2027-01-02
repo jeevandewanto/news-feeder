@@ -1,6 +1,6 @@
 # Granular News
 
-Collects the sources in `feeds.yaml` every morning at about 05:17 Japan time, has Claude summarize
+Collects the sources in `feeds.yaml` every morning, scheduled hourly from 01:43 to 06:43 Japan time because GitHub often starts late, has Claude summarize
 and group them, and publishes a phone page with GitHub Pages. Items appear once, newest first, up to
 the cap of each source. AI never picks or drops items.
 
