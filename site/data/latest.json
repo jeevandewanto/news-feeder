@@ -1,5 +1,5 @@
 {
- "generated": 1798852634,
+ "generated": 1798861516,
  "ai": false,
  "digest": [],
  "sections": [
@@ -22,14 +22,14 @@
  ],
  "items": [
   {
-   "id": "7a68e0db1a53",
-   "title": "The Iran War is back on",
-   "url": "https://www.youtube.com/watch?v=fdM9K_vo-K4",
-   "time": 1798849863,
+   "id": "5c4b983649e1",
+   "title": "They're hitting Trump back",
+   "url": "https://www.youtube.com/watch?v=sMk4McOWFKE",
+   "time": 1798855032,
    "source": "Chris Norlund",
    "section": "news",
    "lang": "en",
-   "video": "fdM9K_vo-K4",
+   "video": "sMk4McOWFKE",
    "summary": "",
    "topic": "Chris Norlund"
   },
@@ -70,15 +70,15 @@
    "topic": "Tempo"
   },
   {
-   "id": "7586c51a8f34",
-   "title": "Cuaca Jakarta diprediksi hujan mulai siang hingga malam",
-   "url": "https://www.antaranews.com/berita/5946771/cuaca-jakarta-diprediksi-hujan-mulai-siang-hingga-malam",
-   "time": 1798846770,
+   "id": "9a9db38b2743",
+   "title": "Jumlah mobil yang melintasi Cikampek Utama turun pada pagi kedua 2027",
+   "url": "https://www.antaranews.com/berita/5946871/jumlah-mobil-yang-melintasi-cikampek-utama-turun-pada-pagi-kedua-2027",
+   "time": 1798858287,
    "source": "ANTARA",
    "section": "news",
    "lang": "id",
    "video": null,
-   "summary": "Badan Meteorologi, Klimatologi, dan Geofisika (BMKG) memprakirakan seluruh wilayah DKI Jakarta pada Sabtu akan diguyur ...",
+   "summary": "Jumlah mobil yang melintasi Gerbang Tol Cikampek Utama di Karawang, Jawa Barat, pada pagi kedua tahun 2027, Sabtu, ...",
    "topic": "ANTARA"
   },
   {
@@ -94,14 +94,14 @@
    "topic": "BBC World"
   },
   {
-   "id": "367642500bfc",
-   "title": "It's time to run",
-   "url": "https://www.youtube.com/watch?v=D34e1IE_Yr8",
-   "time": 1798842484,
+   "id": "7a68e0db1a53",
+   "title": "Trump just restarted the Iran War",
+   "url": "https://www.youtube.com/watch?v=fdM9K_vo-K4",
+   "time": 1798849863,
    "source": "Chris Norlund",
    "section": "news",
    "lang": "en",
-   "video": "D34e1IE_Yr8",
+   "video": "fdM9K_vo-K4",
    "summary": "",
    "topic": "Chris Norlund"
   },
@@ -118,15 +118,15 @@
    "topic": "Tempo"
   },
   {
-   "id": "607ef4209e39",
-   "title": "Mayoritas kota di Indonesia hujan ringan-lebat disertai petir",
-   "url": "https://www.antaranews.com/berita/5946759/mayoritas-kota-di-indonesia-hujan-ringan-lebat-disertai-petir",
-   "time": 1798846355,
+   "id": "96b90b37ca9a",
+   "title": "Iran serang pangkalan udara AS di kawasan menyusul serangan ke Iran",
+   "url": "https://www.antaranews.com/berita/5946859/iran-serang-pangkalan-udara-as-di-kawasan-menyusul-serangan-ke-iran",
+   "time": 1798855978,
    "source": "ANTARA",
    "section": "news",
    "lang": "id",
    "video": null,
-   "summary": "Badan Meteorologi, Klimatologi, dan Geofisika (BMKG) mengeluarkan peringatan dini berupa potensi hujan ringan, sedang ...",
+   "summary": "Teheran melancarkan serangan terhadap pangkalan-pangkalan udara Amerika Serikat di kawasan tersebut menyusul serangan ...",
    "topic": "ANTARA"
   },
   {
@@ -188,6 +188,18 @@
    "video": "5M4NwHkorQU",
    "summary": "",
    "topic": "T. Folse Nuclear"
+  },
+  {
+   "id": "49d771f47277",
+   "title": "LAMINAX: FEA of 3D-printed parts from their G-code",
+   "url": "https://fenicsproject.discourse.group/t/laminax-fea-of-3d-printed-parts-from-their-g-code/19925",
+   "time": 1798854033,
+   "source": "FEniCS announcements",
+   "section": "research",
+   "lang": "en",
+   "video": null,
+   "summary": "LAMINAX is an open-source (MIT) tool, built on DOLFINx 0.10, that analyses FDM-printed parts from their G-code instead of assuming a solid block. It maps the deposited beads onto a tetrahedral mesh, gives each element an…",
+   "topic": "FEniCS announcements"
   }
  ],
  "failed": []
